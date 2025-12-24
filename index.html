@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invitación XV Ailén</title>
+  <style>
+    :root{
+      --bg1:#e9f5ff;
+      --bg2:#cfeaff;
+      --ink:#0c2a3a;
+      --muted:#2e5a73;
+      --card:#ffffffee;
+      --line:#b7d9ff;
+      --accent:#2a78b8;
+      --accent2:#6aaef0;
+      --shadow: 0 18px 45px rgba(12,42,58,.18);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 15% 10%, #ffffff 0%, var(--bg1) 35%, var(--bg2) 100%);
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px 14px 30px;
+      position:relative;
+    }
+
+    .glow{
+      position:absolute;
+      inset:-120px -120px auto auto;
+      width:380px; height:380px;
+      background: radial-gradient(circle at 30% 30%, rgba(106,174,240,.55), rgba(106,174,240,0) 65%);
+      filter: blur(4px);
+      pointer-events:none;
+      opacity:.75;
+    }
+
+    .container{
+      width:min(420px, 96vw);
+      position:relative;
+    }
+
+    .topnote{
+      text-align:center;
+      margin-bottom:14px;
+      color:var(--muted);
+      letter-spacing:.2px;
+      font-size:14px;
+    }
+
+    /* SOBRE */
+    .envelopeStage{
+      display:grid;
+      place-items:center;
+      perspective: 1000px;
+      margin-top:10px;
+    }
+
+    .envelope{
+      width:min(380px, 92vw);
+      height:250px;
+      position:relative;
+      transform-style:preserve-3d;
+      cursor:pointer;
+      user-select:none;
+      filter: drop-shadow(0 22px 38px rgba(12,42,58,.22));
+    }
+
+    .env-body{
+      position:absolute; inset:0;
+      background: linear-gradient(135deg, #f8fcff, #e8f4ff);
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+    }
+
+    .env-body:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(0deg, rgba(42,120,184,.08), rgba(42,120,184,0) 55%),
+        radial-gradient(800px 220px at 50% 15%, rgba(106,174,240,.22), transparent 55%);
+      pointer-events:none;
+    }
+
+    /* Triángulos del sobre */
+    .tri{
+      position:absolute; inset:0;
+      pointer-events:none;
+    }
+    .tri:before,.tri:after{
+      content:"";
+      position:absolute; left:0; right:0; margin:auto;
+      width:0; height:0;
+      border-style:solid;
+    }
+    .tri.back:before{
+      top:0;
+      border-width: 0 190px 125px 190px;
+      border-color: transparent transparent rgba(183,217,255,.55) transparent;
+      opacity:.6;
+    }
+    .tri.front:before{
+      bottom:-1px;
+      border-width: 125px 190px 0 190px;
+      border-color: rgba(183,217,255,.55) transparent transparent transparent;
+      opacity:.9;
+    }
+    .tri.left:before{
+      left:-1px; top:0;
+      border-width: 125px 0 125px 190px;
+      border-color: transparent transparent transparent rgba(106,174,240,.18);
+    }
+    .tri.right:before{
+      right:-1px; top:0;
+      border-width: 125px 190px 125px 0;
+      border-color: transparent rgba(106,174,240,.18) transparent transparent;
+    }
+
+    /* Solapa */
+    .flap{
+      position:absolute;
+      top:0; left:0; right:0;
+      height:55%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 900ms cubic-bezier(.2,.85,.15,1);
+      z-index:5;
+    }
+    .flap:before{
+      content:"";
+      position:absolute; left:0; right:0; margin:auto;
+      width:0; height:0;
+      border-style:solid;
+      border-width: 0 190px 140px 190px;
+      border-color: transparent transparent rgba(42,120,184,.22) transparent;
+      filter: drop-shadow(0 10px 12px rgba(12,42,58,.12));
+    }
+
+    /* Sello */
+    .seal{
+      position:absolute;
+      left:50%; top:56%;
+      transform: translate(-50%,-50%);
+      width:64px; height:64px;
+      border-radius:18px;
+      background: linear-gradient(135deg, rgba(42,120,184,.95), rgba(106,174,240,.95));
+      box-shadow: 0 14px 25px rgba(12,42,58,.25);
+      display:grid;
+      place-items:center;
+      z-index:6;
+      border:1px solid rgba(255,255,255,.35);
+    }
+    .seal span{
+      color:white;
+      font-weight:700;
+      letter-spacing:.6px;
+    }
+
+    .tapHint{
+      position:absolute;
+      bottom:-34px;
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+      width:100%;
+      opacity:.9;
+    }
+
+    /* CARTA */
+    .letter{
+      position:absolute;
+      left:50%;
+      top:16px;
+      transform: translateX(-50%) translateY(52px);
+      width: calc(100% - 44px);
+      height: 220px;
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.88));
+      border:1px solid rgba(183,217,255,.9);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      z-index:4;
+      transition: transform 900ms cubic-bezier(.2,.85,.15,1), opacity 700ms ease;
+      opacity:.0;
+      overflow:hidden;
+    }
+
+    .letterInner{
+      padding:16px 16px 14px;
+      display:grid;
+      gap:10px;
+      height:100%;
+    }
+
+    .letterTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(183,217,255,.9);
+      background: rgba(233,245,255,.7);
+      white-space:nowrap;
+    }
+
+    .musicBtn{
+      appearance:none;
+      border:1px solid rgba(183,217,255,.95);
+      background: rgba(255,255,255,.7);
+      color:var(--ink);
+      padding:8px 10px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      display:flex; align-items:center; gap:8px;
+    }
+    .musicBtn:active{transform: translateY(1px)}
+    .dot{
+      width:10px;height:10px;border-radius:99px;
+      background: #b7d9ff;
+      box-shadow: 0 0 0 6px rgba(183,217,255,.25);
+    }
+    .dot.on{ background:#2a78b8; box-shadow: 0 0 0 6px rgba(42,120,184,.20); }
+
+    .title{
+      text-align:center;
+      margin-top:2px;
+    }
+    .title small{
+      display:block;
+      color:var(--muted);
+      letter-spacing:.2px;
+      font-size:12px;
+      margin-bottom:2px;
+    }
+    .title h1{
+      margin:0;
+      font-size:28px;
+      letter-spacing:.3px;
+      font-weight:800;
+    }
+    .title h2{
+      margin:4px 0 0;
+      font-size:18px;
+      color:var(--muted);
+      font-weight:650;
+    }
+
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(183,217,255,.95), transparent);
+      margin:6px 0 2px;
+    }
+
+    .details{
+      display:grid;
+      gap:8px;
+      font-size:14px;
+      color:var(--ink);
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .ico{
+      width:26px; height:26px;
+      border-radius:10px;
+      display:grid; place-items:center;
+      background: rgba(183,217,255,.45);
+      border:1px solid rgba(183,217,255,.9);
+      flex:0 0 auto;
+      font-size:14px;
+    }
+    .row b{display:block}
+    .row span{color:var(--muted)}
+
+    .photos{
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding-bottom:4px;
+      scroll-snap-type:x mandatory;
+    }
+    .ph{
+      flex:0 0 72%;
+      height:120px;
+      border-radius:16px;
+      border:1px solid rgba(183,217,255,.9);
+      overflow:hidden;
+      box-shadow: 0 12px 24px rgba(12,42,58,.12);
+      scroll-snap-align:center;
+      background:#fff;
+      position:relative;
+    }
+    .ph img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.02) contrast(1.02);
+    }
+    .ph:after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(0deg, rgba(12,42,58,.25), rgba(12,42,58,0) 55%);
+      pointer-events:none;
+      opacity:.35;
+    }
+
+    .cta{
+      display:grid;
+      gap:10px;
+      margin-top:2px;
+    }
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(183,217,255,.95);
+      background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(233,245,255,.75));
+      color:var(--ink);
+      font-weight:800;
+      cursor:pointer;
+      text-decoration:none;
+      box-shadow: 0 14px 28px rgba(12,42,58,.12);
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(42,120,184,.95), rgba(106,174,240,.95));
+      color:white;
+      border:1px solid rgba(255,255,255,.25);
+    }
+    .btn:active{transform: translateY(1px)}
+
+    .foot{
+      text-align:center;
+      font-size:12px;
+      color:var(--muted);
+      margin-top:10px;
+      opacity:.9;
+    }
+
+    /* ESTADO ABIERTO */
+    .open .flap{
+      transform: rotateX(165deg);
+    }
+    .open .letter{
+      transform: translateX(-50%) translateY(-10px);
+      opacity:1;
+    }
+    .fadeOutHint{opacity:0; transition: opacity 450ms ease;}
+
+    /* Modal (pantalla completa con la carta extendida) */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(12,42,58,.55);
+      backdrop-filter: blur(6px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .modal.show{display:flex;}
+    .modalCard{
+      width:min(520px, 96vw);
+      background: rgba(255,255,255,.94);
+      border:1px solid rgba(183,217,255,.95);
+      border-radius:22px;
+      box-shadow: 0 30px 70px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .modalHeader{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 14px;
+      border-bottom:1px solid rgba(183,217,255,.7);
+      background: linear-gradient(135deg, rgba(233,245,255,.7), rgba(255,255,255,.6));
+    }
+    .modalHeader b{color:var(--ink)}
+    .close{
+      border:none;
+      background: rgba(183,217,255,.45);
+      border:1px solid rgba(183,217,255,.95);
+      width:38px;height:38px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:18px;
+      color:var(--ink);
+    }
+    .modalBody{padding:14px}
+    .bigText{
+      color:var(--muted);
+      line-height:1.45;
+      font-size:14px;
+      margin:0 0 12px;
+      text-align:center;
+    }
+    .dress{
+      text-align:center;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px dashed rgba(42,120,184,.55);
+      background: rgba(233,245,255,.7);
+      margin:12px 0 12px;
+    }
+    .dress b{display:block}
+    .dress span{color:var(--muted); font-size:13px}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="glow"></div>
+
+    <div class="container">
+      <div class="topnote" id="topnote">
+        Invitación formal. Tocá el sobre para abrirla 💌
+      </div>
+
+      <div class="envelopeStage">
+        <div class="envelope" id="envelope" aria-label="Abrir invitación">
+          <div class="env-body"></div>
+
+          <div class="tri back"></div>
+          <div class="tri left"></div>
+          <div class="tri right"></div>
+          <div class="tri front"></div>
+
+          <div class="flap"></div>
+
+          <div class="seal" aria-hidden="true">
+            <span>XV</span>
+          </div>
+
+          <div class="letter" id="letter">
+            <div class="letterInner">
+              <div class="letterTop">
+                <div class="badge">31/01/2026 · 21:00 hs</div>
+                <button class="musicBtn" id="musicBtn" type="button">
+                  <span class="dot" id="dot"></span>
+                  <span id="musicLabel">Activar música</span>
+                </button>
+              </div>
+
+              <div class="title">
+                <small>Mis XV Años</small>
+                <h1>Ailén</h1>
+                <h2>Invitación</h2>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="details">
+                <div class="row">
+                  <div class="ico">📍</div>
+                  <div>
+                    <b>Salón Aurora</b>
+                    <span>Tierras Negras · Pocito</span>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="ico">✨</div>
+                  <div>
+                    <b>Estilo</b>
+                    <span>Formal (evitar tonos azul y celeste en la vestimenta)</span>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="ico">⏳</div>
+                  <div>
+                    <b>Confirmación</b>
+                    <span>Antes del 22/01/2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="photos" aria-label="Fotos">
+                <!-- Reemplazá estas rutas por tus fotos (ver instrucciones abajo) -->
+                <div class="ph"><img src="img/foto1.jpg" alt="Ailén 1"></div>
+                <div class="ph"><img src="img/foto2.jpg" alt="Ailén 2"></div>
+                <div class="ph"><img src="img/foto3.jpg" alt="Ailén 3"></div>
+              </div>
+
+              <div class="cta">
+                <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">
+                  🗺️ Ver mapa
+                </a>
+
+                <a class="btn primary" id="rsvpBtn" href="#" target="_blank" rel="noopener">
+                  ✅ Confirmar asistencia
+                </a>
+
+                <button class="btn" id="openFull" type="button">
+                  📜 Ver invitación completa
+                </button>
+              </div>
+
+              <div class="foot">
+                Con cariño, te esperamos para compartir una noche inolvidable.
+              </div>
+            </div>
+          </div>
+
+          <div class="tapHint" id="tapHint">Tocar el sobre para abrir</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal (invitación extendida) -->
+  <div class="modal" id="modal">
+    <div class="modalCard" role="dialog" aria-modal="true" aria-label="Invitación completa">
+      <div class="modalHeader">
+        <b>XV Ailén · 31/01/2026 · 21:00 hs</b>
+        <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modalBody">
+        <p class="bigText">
+          Te invito a compartir una noche inolvidable, llena de emociones,
+          alegría y nuevos comienzos.
+        </p>
+
+        <div class="dress">
+          <b>Código de vestimenta: Formal</b>
+          <span>Por favor, evitar tonos azul y celeste en la vestimenta</span>
+        </div>
+
+        <div class="details" style="margin-top:10px">
+          <div class="row">
+            <div class="ico">📍</div>
+            <div>
+              <b>Salón Aurora</b>
+              <span>Tierras Negras · Pocito</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ico">📅</div>
+            <div>
+              <b>Fecha</b>
+              <span>Sábado 31 de enero de 2026</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ico">🕘</div>
+            <div>
+              <b>Horario</b>
+              <span>21:00 hs</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ico">⏳</div>
+            <div>
+              <b>Confirmar antes del</b>
+              <span>22 de enero de 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta" style="margin-top:14px">
+          <a class="btn" id="mapBtn2" href="#" target="_blank" rel="noopener">🗺️ Abrir mapa</a>
+          <a class="btn primary" id="rsvpBtn2" href="#" target="_blank" rel="noopener">✅ Confirmar por WhatsApp</a>
+        </div>
+
+        <div class="foot" style="margin-top:12px">
+          Música sugerida: “Slipping Through My Fingers” · ABBA
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO (opción MP3 local) -->
+  <!--
+    OPCIÓN A: Poné tu mp3 en /audio/abba.mp3 (o renombralo igual) y descomentá la línea de abajo.
+    OPCIÓN B: si no querés mp3, dejalo comentado y usá solo el botón con link (ver JS).
+  -->
+  <!-- <audio id="bgm" src="audio/abba.mp3" preload="auto" loop></audio> -->
+
+  <script>
+    // DATOS DEL EVENTO
+    const quinceName = "Ailén";
+    const eventDate = "31/01/2026";
+    const eventTime = "21:00";
+    const venueQuery = "Salón Aurora Tierras Negras Pocito";
+
+    // WhatsApp (ya lo cargué con tu número)
+    const whatsappNumber = "5492645020319";
+    const rsvpDeadline = "22/01/2026";
+
+    // Links dinámicos
+    const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(venueQuery);
+
+    const rsvpText =
+      `Hola! Confirmo mi asistencia a los XV de ${quinceName} 🎉%0A` +
+      `Fecha: ${eventDate} · ${eventTime} hs%0A` +
+      `Lugar: Salón Aurora (Tierras Negras, Pocito)%0A%0A` +
+      `Nombre de quien confirma: `;
+
+    const waUrl = "https://wa.me/" + whatsappNumber + "?text=" + rsvpText;
+
+    // UI
+    const envelope = document.getElementById("envelope");
+    const tapHint = document.getElementById("tapHint");
+    const topnote = document.getElementById("topnote");
+
+    const modal = document.getElementById("modal");
+    const openFull = document.getElementById("openFull");
+    const closeModal = document.getElementById("closeModal");
+
+    // Botones duplicados (carta y modal)
+    const mapBtn = document.getElementById("mapBtn");
+    const mapBtn2 = document.getElementById("mapBtn2");
+    const rsvpBtn = document.getElementById("rsvpBtn");
+    const rsvpBtn2 = document.getElementById("rsvpBtn2");
+
+    mapBtn.href = mapUrl;
+    mapBtn2.href = mapUrl;
+    rsvpBtn.href = waUrl;
+    rsvpBtn2.href = waUrl;
+
+    // Música
+    const musicBtn = document.getElementById("musicBtn");
+    const dot = document.getElementById("dot");
+    const musicLabel = document.getElementById("musicLabel");
+    const bgm = document.getElementById("bgm"); // puede ser null si no usás MP3
+
+    let opened = false;
+    let playing = false;
+
+    envelope.addEventListener("click", () => {
+      if (!opened){
+        envelope.classList.add("open");
+        opened = true;
+        tapHint.classList.add("fadeOutHint");
+        topnote.textContent = "Deslizá en las fotos y usá los botones de abajo ✨";
+        // vibración sutil si el dispositivo lo permite
+        if (navigator.vibrate) navigator.vibrate(18);
+      }
+    });
+
+    // Abrir modal
+    openFull.addEventListener("click", () => modal.classList.add("show"));
+    closeModal.addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("show");
+    });
+
+    // Control música:
+    // - Si agregás MP3 local: se reproduce/pausa.
+    // - Si NO agregás MP3: al tocar, abre un link a la canción (Spotify/YouTube) en otra pestaña.
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation(); // evita re-click del sobre
+
+      if (bgm){
+        if (!playing){
+          bgm.volume = 0.35;
+          bgm.play().then(() => {
+            playing = true;
+            dot.classList.add("on");
+            musicLabel.textContent = "Pausar música";
+          }).catch(() => {
+            // si el navegador bloquea, igual avisamos
+            alert("Tu navegador bloqueó el audio. Volvé a tocar ‘Activar música’.");
+          });
+        } else {
+          bgm.pause();
+          playing = false;
+          dot.classList.remove("on");
+          musicLabel.textContent = "Activar música";
+        }
+      } else {
+        // Link externo (no autoplaya dentro de la invitación)
+        const url = "https://open.spotify.com/search/" + encodeURIComponent("Slipping Through My Fingers ABBA");
+        window.open(url, "_blank", "noopener");
+      }
+    });
+
+    // Aviso de deadline (por si querés recordatorio visible)
+    // Podés cambiar el texto donde dice "Confirmar antes del 22/01/2026" en el HTML.
+    console.log("Confirmar asistencia antes del:", rsvpDeadline);
+  </script>
+</body>
+</html>
+git
